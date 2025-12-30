@@ -13,14 +13,19 @@ return new class extends Migration
 {
     Schema::create('products', function (Blueprint $table) {
         $table->id();
-        $table->foreignId('category_id')->constrained()->onDelete('cascade');
-        $table->string('name');
-        $table->decimal('price', 10, 2);
-        $table->string('image')->nullable(); // stores the image filename
+            $table->foreignId('category_id')->constrained()->onDelete('cascade');
+            $table->string('name');
+            $table->decimal('price', 8, 2);
 
-        $table->integer('quantity');
-        $table->text('description')->nullable();
-        $table->timestamps();
+            // NEW FIELDS
+            $table->integer('quantity');
+            $table->decimal('discount_rate', 5, 2)->default(0);
+            $table->date('sale_start_date')->nullable();
+            $table->date('sale_end_date')->nullable();
+
+            $table->string('image');
+            $table->text('description')->nullable();
+            $table->timestamps();
     });
 }
 

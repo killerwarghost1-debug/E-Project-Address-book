@@ -8,16 +8,26 @@ use App\Http\Controllers\AdminController;
 Route::get('/admin/category/add', [AdminController::class, 'addCategory']);
 Route::post('/admin/category/store', [AdminController::class, 'storeCategory']);
 
-Route::get('/admin/product/add', [AdminController::class, 'addProduct']);
-Route::post('/admin/product/store', [AdminController::class, 'storeProduct']);
 
 
+Route::get('/admin/product/add', [AdminController::class, 'productForm'])
+    ->name('admin.product.add');
+
+Route::post('/admin/product/add', [AdminController::class, 'storeProduct'])
+    ->name('admin.product.store');
 
 
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+
+Route::get('/myproducts', [AdminController::class, 'showProducts'])
+    ->name('products.list');
+
+Route::post('/cart/add/{id}', [AdminController::class, 'addToCart'])
+    ->name('cart.add');
 
 Route::middleware([
     'auth:sanctum',
